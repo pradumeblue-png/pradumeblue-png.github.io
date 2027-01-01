@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E BLUE STOCK PRIVATE LTD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{background:#102b4e;padding:25px 7%;border-bottom:2px solid #d6ad55}
+h1{color:#e7c36c;margin:0}
+header p{color:#cbd5e1}
+nav{padding:15px 7%;background:#0b1e35}
+nav a{color:white;text-decoration:none;margin-right:22px}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#102b4e,#071426)}
+.hero h2{font-size:38px;color:#f0ce7b}
+button{background:#d6ad55;color:#071426;padding:12px 20px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+section{padding:35px 7%}
+h2{color:#e7c36c}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#122b49;padding:22px;border-radius:10px;border:1px solid #294667}
+input{padding:12px;width:100%;max-width:400px;border-radius:5px;border:0}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:#102641}
+th,td{padding:13px;border:1px solid #294667;text-align:left}
+th{color:#e7c36c}
+footer{background:#102b4e;padding:25px 7%;text-align:center;color:#cbd5e1}
+</style>
+</head>
+<body>
+<header>
+<h1>E BLUE STOCK PRIVATE LTD</h1>
+<p>Stock Market Research | Financial Education | Mutual Fund & SIP</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#market">Market</a>
+<a href="#screener">Stock Screener</a>
+<a href="#mutual">Mutual Funds</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="hero" id="home">
+<h2>Smart Research. Better Financial Awareness.</h2>
+<p>Your destination for stock market research and mutual fund education.</p>
+<a href="#screener"><button>Explore Stock Screener</button></a>
+</div>
+<section id="market">
+<h2>Indian Stock Market</h2>
+<div class="cards">
+<div class="card"><h3>NIFTY 50</h3><p>Market index overview</p></div>
+<div class="card"><h3>BANK NIFTY</h3><p>Banking sector overview</p></div>
+<div class="card"><h3>SENSEX</h3><p>Indian equity market overview</p></div>
+</div>
+</section>
+<section id="screener">
+<h2>Stock Screener</h2>
+<p>Search stocks by company name (sample data only).</p>
+<input id="search" placeholder="Search company..." oninput="filterStocks()">
+<table>
+<thead><tr><th>Company</th><th>Sector</th><th>Note</th></tr></thead>
+<tbody id="stocks">
+<tr><td>Reliance Industries</td><td>Energy</td><td>Sample entry</td></tr>
+<tr><td>ICICI Bank</td><td>Banking</td><td>Sample entry</td></tr>
+<tr><td>Infosys</td><td>IT</td><td>Sample entry</td></tr>
+<tr><td>HDFC Bank</td><td>Banking</td><td>Sample entry</td></tr>
+<tr><td>Laurus Labs</td><td>Pharma</td><td>Sample entry</td></tr>
+</tbody>
+</table>
+</section>
+<section id="mutual">
+<h2>Mutual Fund & SIP Education</h2>
+<div class="cards">
+<div class="card"><h3>Mutual Funds</h3><p>Learn about mutual fund categories and investing basics.</p></div>
+<div class="card"><h3>SIP Education</h3><p>Understand systematic investment plans and compounding.</p></div>
+<div class="card"><h3>Financial Literacy</h3><p>Learn about risk, returns and long-term financial planning.</p></div>
+</div>
+</section>
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Email: pradum.eblue@gmail.com</p>
+<p>Mobile: 7317354146</p>
+</section>
+<footer>
+<p>© 2027 E BLUE STOCK PRIVATE LTD. All rights reserved.</p>
+<p>Educational and research information only. Not investment advice.</p>
+</footer>
+<script>
+function filterStocks(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#stocks tr').forEach(row=>{
+row.style.display=row.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+</script>
+</body>
+</html>
