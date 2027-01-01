@@ -4,93 +4,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E BLUE STOCK PRIVATE LTD</title>
+<title>E BLUE STOCK - Stock Screener</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
-header{background:#102b4e;padding:25px 7%;border-bottom:2px solid #d6ad55}
-h1{color:#e7c36c;margin:0}
+body{margin:0;background:#081426;color:#fff;font-family:Arial,sans-serif}
+header{background:#102b4e;padding:22px 5%;border-bottom:2px solid #d6ad55}
+header h1{color:#e8c36e;margin:0}
 header p{color:#cbd5e1}
-nav{padding:15px 7%;background:#0b1e35}
-nav a{color:white;text-decoration:none;margin-right:22px}
-.hero{padding:65px 7%;background:linear-gradient(120deg,#102b4e,#071426)}
-.hero h2{font-size:38px;color:#f0ce7b}
-button{background:#d6ad55;color:#071426;padding:12px 20px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
-section{padding:35px 7%}
-h2{color:#e7c36c}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
-.card{background:#122b49;padding:22px;border-radius:10px;border:1px solid #294667}
-input{padding:12px;width:100%;max-width:400px;border-radius:5px;border:0}
-table{width:100%;border-collapse:collapse;margin-top:18px;background:#102641}
-th,td{padding:13px;border:1px solid #294667;text-align:left}
-th{color:#e7c36c}
-footer{background:#102b4e;padding:25px 7%;text-align:center;color:#cbd5e1}
+nav{padding:15px 5%;background:#0b1d32}
+nav a{color:white;text-decoration:none;margin-right:20px}
+main{padding:28px 5%}
+h2{color:#e8c36e}
+.note{background:#392e18;padding:12px;border-radius:7px;color:#ffe2a0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;background:#112743;padding:20px;border-radius:10px}
+label{display:block;color:#cbd5e1;margin-bottom:7px;font-size:13px}
+input,select{width:100%;padding:11px;border-radius:5px;border:1px solid #45617f;background:#fff;color:#111}
+button{padding:11px 18px;border:0;border-radius:5px;background:#d6ad55;color:#10213a;font-weight:bold;cursor:pointer}
+.actions{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.tablewrap{overflow-x:auto;margin-top:20px}
+table{width:100%;min-width:850px;border-collapse:collapse;background:#102743}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #294563}
+th{color:#e8c36e;background:#183656}
+tr:hover{background:#1b3859}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.card{background:#122b49;padding:18px;border-radius:8px}
+.card strong{font-size:23px;color:#e8c36e}
+footer{padding:25px;text-align:center;background:#102b4e;color:#cbd5e1;margin-top:35px}
 </style>
 </head>
 <body>
 <header>
 <h1>E BLUE STOCK PRIVATE LTD</h1>
-<p>Stock Market Research | Financial Education | Mutual Fund & SIP</p>
+<p>Professional Stock Market Research & Financial Education</p>
 </header>
 <nav>
 <a href="#home">Home</a>
-<a href="#market">Market</a>
 <a href="#screener">Stock Screener</a>
-<a href="#mutual">Mutual Funds</a>
-<a href="#contact">Contact</a>
+<a href="#about">About</a>
 </nav>
-<div class="hero" id="home">
-<h2>Smart Research. Better Financial Awareness.</h2>
-<p>Your destination for stock market research and mutual fund education.</p>
-<a href="#screener"><button>Explore Stock Screener</button></a>
+<main id="home">
+<h2>Indian Stock Screener</h2>
+<p>Find and filter companies using fundamental financial ratios.</p>
+<div class="note">
+⚠️ Demo version: All stock figures below are illustrative sample data, not live or verified market data.
 </div>
-<section id="market">
-<h2>Indian Stock Market</h2>
 <div class="cards">
-<div class="card"><h3>NIFTY 50</h3><p>Market index overview</p></div>
-<div class="card"><h3>BANK NIFTY</h3><p>Banking sector overview</p></div>
-<div class="card"><h3>SENSEX</h3><p>Indian equity market overview</p></div>
+<div class="card">Companies Listed<br><strong id="total">10</strong></div>
+<div class="card">Matching Stocks<br><strong id="matched">10</strong></div>
+<div class="card">Selected Sector<br><strong id="sectorName">All</strong></div>
 </div>
-</section>
 <section id="screener">
-<h2>Stock Screener</h2>
-<p>Search stocks by company name (sample data only).</p>
-<input id="search" placeholder="Search company..." oninput="filterStocks()">
-<table>
-<thead><tr><th>Company</th><th>Sector</th><th>Note</th></tr></thead>
-<tbody id="stocks">
-<tr><td>Reliance Industries</td><td>Energy</td><td>Sample entry</td></tr>
-<tr><td>ICICI Bank</td><td>Banking</td><td>Sample entry</td></tr>
-<tr><td>Infosys</td><td>IT</td><td>Sample entry</td></tr>
-<tr><td>HDFC Bank</td><td>Banking</td><td>Sample entry</td></tr>
-<tr><td>Laurus Labs</td><td>Pharma</td><td>Sample entry</td></tr>
-</tbody>
-</table>
-</section>
-<section id="mutual">
-<h2>Mutual Fund & SIP Education</h2>
-<div class="cards">
-<div class="card"><h3>Mutual Funds</h3><p>Learn about mutual fund categories and investing basics.</p></div>
-<div class="card"><h3>SIP Education</h3><p>Understand systematic investment plans and compounding.</p></div>
-<div class="card"><h3>Financial Literacy</h3><p>Learn about risk, returns and long-term financial planning.</p></div>
+<h2>Search & Filter Stocks</h2>
+<div class="filters">
+<div>
+<label>Company Name</label>
+<input id="search" placeholder="Search company...">
 </div>
+<div>
+<label>Sector</label>
+<select id="sector">
+<option value="">All Sectors</option>
+<option>Banking</option>
+<option>IT</option>
+<option>Pharma</option>
+<option>Energy</option>
+<option>Auto</option>
+<option>FMCG</option>
+</select>
+</div>
+<div>
+<label>Maximum P/E</label>
+<input id="pe" type="number" min="0" placeholder="e.g. 30">
+</div>
+<div>
+<label>Minimum ROE (%)</label>
+<input id="roe" type="number" min="0" placeholder="e.g. 15">
+</div>
+<div>
+<label>Minimum ROCE (%)</label>
+<input id="roce" type="number" min="0" placeholder="e.g. 15">
+</div>
+<div>
+<label>Maximum Debt/Equity</label>
+<input id="debt" type="number" min="0" step="0.1" placeholder="e.g. 1">
+</div>
+<div>
+<label>Minimum Market Cap (₹ Cr)</label>
+<input id="marketcap" type="number" min="0" placeholder="e.g. 50000">
+</div>
+<div class="actions">
+<button onclick="filterStocks()">Apply Filters</button>
+<button onclick="resetFilters()">Reset</button>
+</div>
+</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Company</th><th>Sector</th><th>P/E</th>
+<th>ROE %</th><th>ROCE %</th>
+<th>Debt/Equity</th><th>Market Cap (₹ Cr)</th>
+</tr>
+</thead>
+<tbody id="results"></tbody>
+</table>
+</div>
+<p id="count"></p>
 </section>
-<section id="contact">
-<h2>Contact Us</h2>
-<p>Email: pradum.eblue@gmail.com</p>
-<p>Mobile: 7317354146</p>
+<section id="about">
+<h2>About E BLUE STOCK</h2>
+<p>We provide stock market research tools and financial education to help users understand company fundamentals.</p>
 </section>
+</main>
 <footer>
-<p>© 2027 E BLUE STOCK PRIVATE LTD. All rights reserved.</p>
-<p>Educational and research information only. Not investment advice.</p>
+<p>© 2027 E BLUE STOCK PRIVATE LTD</p>
+<p>For educational and research purposes only. Not investment advice.</p>
 </footer>
 <script>
-function filterStocks(){
-let q=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('#stocks tr').forEach(row=>{
-row.style.display=row.innerText.toLowerCase().includes(q)?'':'none';
+const stocks=[
+{name:"Reliance Industries",sector:"Energy",pe:25,roe:9,roce:10,debt:0.4,cap:1700000},
+{name:"ICICI Bank",sector:"Banking",pe:18,roe:17,roce:8,debt:0.2,cap:900000},
+{name:"HDFC Bank",sector:"Banking",pe:19,roe:14,roce:7,debt:0.3,cap:1200000},
+{name:"Infosys",sector:"IT",pe:24,roe:32,roce:40,debt:0.1,cap:700000},
+{name:"TCS",sector:"IT",pe:28,roe:50,roce:65,debt:0.1,cap:1400000},
+{name:"Laurus Labs",sector:"Pharma",pe:35,roe:12,roce:15,debt:0.5,cap:30000},
+{name:"Sun Pharma",sector:"Pharma",pe:32,roe:18,roce:22,debt:0.2,cap:400000},
+{name:"Maruti Suzuki",sector:"Auto",pe:27,roe:16,roce:20,debt:0.1,cap:400000},
+{name:"ITC",sector:"FMCG",pe:26,roe:27,roce:35,debt:0.0,cap:500000},
+{name:"ONGC",sector:"Energy",pe:8,roe:14,roce:18,debt:0.4,cap:300000}
+];
+function render(data){
+const tbody=document.getElementById("results");
+tbody.innerHTML="";
+data.forEach(s=>{
+const tr=document.createElement("tr");
+[s.name,s.sector,s.pe,s.roe,s.roce,s.debt,s.cap.toLocaleString("en-IN")].forEach(v=>{
+const td=document.createElement("td");
+td.textContent=v;
+tr.appendChild(td);
 });
+tbody.appendChild(tr);
+});
+document.getElementById("total").textContent=stocks.length;
+document.getElementById("matched").textContent=data.length;
+document.getElementById("count").textContent="Showing "+data.length+" companies";
+document.getElementById("sectorName").textContent=document.getElementById("sector").value||"All";
 }
+function filterStocks(){
+const q=document.getElementById("search").value.toLowerCase();
+const sector=document.getElementById("sector").value;
+const pe=document.getElementById("pe").value;
+const roe=document.getElementById("roe").value;
+const roce=document.getElementById("roce").value;
+const debt=document.getElementById("debt").value;
+const cap=document.getElementById("marketcap").value;
+const filtered=stocks.filter(s=>
+s.name.toLowerCase().includes(q)&&
+(!sector||s.sector===sector)&&
+(!pe||s.pe<=Number(pe))&&
+(!roe||s.roe>=Number(roe))&&
+(!roce||s.roce>=Number(roce))&&
+(!debt||s.debt<=Number(debt))&&
+(!cap||s.cap>=Number(cap))
+);
+render(filtered);
+}
+function resetFilters(){
+["search","pe","roe","roce","debt","marketcap","sector"].forEach(id=>document.getElementById(id).value="");
+render(stocks);
+}
+render(stocks);
 </script>
 </body>
 </html>
