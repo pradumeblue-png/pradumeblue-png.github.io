@@ -1,35 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E BLUE STOCK - Stock Screener</title>
+<title>E BLUE STOCK PRIVATE LTD | Stock Research</title>
 <style>
+:root{--bg:#081426;--panel:#112743;--panel2:#102b4e;--gold:#e8c36e;--gold2:#d6ad55;--muted:#cbd5e1;--line:#294563;--green:#45c58a;--red:#ff7777}
 *{box-sizing:border-box}
-body{margin:0;background:#081426;color:#fff;font-family:Arial,sans-serif}
-header{background:#102b4e;padding:22px 5%;border-bottom:2px solid #d6ad55}
-header h1{color:#e8c36e;margin:0}
-header p{color:#cbd5e1}
-nav{padding:15px 5%;background:#0b1d32}
-nav a{color:white;text-decoration:none;margin-right:20px}
-main{padding:28px 5%}
-h2{color:#e8c36e}
-.note{background:#392e18;padding:12px;border-radius:7px;color:#ffe2a0}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;background:#112743;padding:20px;border-radius:10px}
-label{display:block;color:#cbd5e1;margin-bottom:7px;font-size:13px}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{background:var(--panel2);padding:22px 5%;border-bottom:2px solid var(--gold2)}
+header h1{color:var(--gold);margin:0;font-size:clamp(22px,4vw,32px)}
+header p{color:var(--muted);margin:8px 0 0}
+nav{padding:14px 5%;background:#0b1d32;display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:var(--gold)}
+main{padding:26px 5%;max-width:1500px;margin:auto}
+h2,h3{color:var(--gold)}
+h2{margin-top:8px}
+.note{background:#392e18;padding:12px;border-radius:7px;color:#ffe2a0;line-height:1.5}
+.panel,.card{background:var(--panel);padding:18px;border-radius:10px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;background:var(--panel);padding:18px;border-radius:10px}
+label{display:block;color:var(--muted);margin-bottom:7px;font-size:13px}
 input,select{width:100%;padding:11px;border-radius:5px;border:1px solid #45617f;background:#fff;color:#111}
-button{padding:11px 18px;border:0;border-radius:5px;background:#d6ad55;color:#10213a;font-weight:bold;cursor:pointer}
+button{padding:11px 18px;border:0;border-radius:5px;background:var(--gold2);color:#10213a;font-weight:bold;cursor:pointer}
+button.secondary{background:#dbe5f0}
+button:disabled{opacity:.55;cursor:wait}
 .actions{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
-.tablewrap{overflow-x:auto;margin-top:20px}
-table{width:100%;min-width:850px;border-collapse:collapse;background:#102743}
-th,td{padding:13px;text-align:left;border-bottom:1px solid #294563}
-th{color:#e8c36e;background:#183656}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.card small{color:var(--muted)}
+.card strong{display:block;font-size:22px;color:var(--gold);margin-top:8px;overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;margin-top:16px}
+table{width:100%;min-width:760px;border-collapse:collapse;background:#102743}
+th,td{padding:11px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--gold);background:#183656;white-space:nowrap}
 tr:hover{background:#1b3859}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
-.card{background:#122b49;padding:18px;border-radius:8px}
-.card strong{font-size:23px;color:#e8c36e}
-footer{padding:25px;text-align:center;background:#102b4e;color:#cbd5e1;margin-top:35px}
+.company-link{color:var(--gold);background:none;padding:0;text-align:left}
+.status{margin:14px 0;color:var(--muted);min-height:20px}
+.error{color:#ff9a9a}.success{color:#8be0b6}
+.hidden{display:none!important}
+.detail-head{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{background:#294563;color:white}
+.tabs button.active{background:var(--gold2);color:#10213a}
+.detail-section{margin-top:20px}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.metric{background:#0b1d32;border:1px solid var(--line);padding:12px;border-radius:8px}
+.metric span{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
+.metric b{color:var(--gold);font-size:18px;overflow-wrap:anywhere}
+.subtle{color:var(--muted);font-size:13px;line-height:1.5}
+footer{padding:25px;text-align:center;background:var(--panel2);color:var(--muted);margin-top:35px}
+@media(max-width:600px){main{padding:20px 4%}header{padding:20px 4%}th,td{padding:9px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -38,142 +58,279 @@ footer{padding:25px;text-align:center;background:#102b4e;color:#cbd5e1;margin-to
 <p>Professional Stock Market Research & Financial Education</p>
 </header>
 <nav>
-<a href="#home">Home</a>
-<a href="#screener">Stock Screener</a>
-<a href="#about">About</a>
+<a href="#home">Home</a><a href="#screener">Stock Screener</a><a href="#about">About</a>
 </nav>
 <main id="home">
-<h2>Indian Stock Screener</h2>
-<p>Find and filter companies using fundamental financial ratios.</p>
-<div class="note">
-⚠️ Demo version: All stock figures below are illustrative sample data, not live or verified market data.
-</div>
+<h2>Indian Stock Research Platform</h2>
+<p>Search Indian listed companies and explore available end-of-day prices and company fundamentals.</p>
+<div class="note">Data is retrieved from the connected stock-data provider through our secure server. Prices are end-of-day data, not live quotes. Data availability depends on the provider and its subscription/coverage.</div>
+
 <div class="cards">
-<div class="card">Companies Listed<br><strong id="total">10</strong></div>
-<div class="card">Matching Stocks<br><strong id="matched">10</strong></div>
-<div class="card">Selected Sector<br><strong id="sectorName">All</strong></div>
+<div class="card"><small>Companies in current search</small><strong id="total">0</strong></div>
+<div class="card"><small>Companies matching filters</small><strong id="matched">0</strong></div>
+<div class="card"><small>Selected sector</small><strong id="sectorName">All</strong></div>
 </div>
+
 <section id="screener">
 <h2>Search & Filter Stocks</h2>
 <div class="filters">
-<div>
-<label>Company Name</label>
-<input id="search" placeholder="Search company...">
+<div><label>Company name / NSE ticker</label><input id="search" placeholder="e.g. Reliance, INFY, ICICIBANK"></div>
+<div><label>Sector</label><select id="sector"><option value="">All Sectors</option></select></div>
+<div><label>Maximum P/E</label><input id="pe" type="number" min="0" placeholder="e.g. 30"></div>
+<div><label>Minimum ROE (%)</label><input id="roe" type="number" min="0" placeholder="e.g. 15"></div>
+<div><label>Minimum ROCE (%)</label><input id="roce" type="number" min="0" placeholder="e.g. 15"></div>
+<div><label>Minimum Market Cap (₹ Cr)</label><input id="marketcap" type="number" min="0" placeholder="e.g. 50000"></div>
+<div class="actions"><button id="searchBtn" onclick="searchStocks()">Search Stocks</button><button class="secondary" onclick="resetFilters()">Reset Filters</button></div>
 </div>
-<div>
-<label>Sector</label>
-<select id="sector">
-<option value="">All Sectors</option>
-<option>Banking</option>
-<option>IT</option>
-<option>Pharma</option>
-<option>Energy</option>
-<option>Auto</option>
-<option>FMCG</option>
-</select>
-</div>
-<div>
-<label>Maximum P/E</label>
-<input id="pe" type="number" min="0" placeholder="e.g. 30">
-</div>
-<div>
-<label>Minimum ROE (%)</label>
-<input id="roe" type="number" min="0" placeholder="e.g. 15">
-</div>
-<div>
-<label>Minimum ROCE (%)</label>
-<input id="roce" type="number" min="0" placeholder="e.g. 15">
-</div>
-<div>
-<label>Maximum Debt/Equity</label>
-<input id="debt" type="number" min="0" step="0.1" placeholder="e.g. 1">
-</div>
-<div>
-<label>Minimum Market Cap (₹ Cr)</label>
-<input id="marketcap" type="number" min="0" placeholder="e.g. 50000">
-</div>
-<div class="actions">
-<button onclick="filterStocks()">Apply Filters</button>
-<button onclick="resetFilters()">Reset</button>
-</div>
-</div>
+<p class="subtle">Enter a company name or ticker and press Search Stocks. The screener searches the provider's available stock database; it does not download every listed company at once.</p>
+<div id="status" class="status">Ready. Search for a company to begin.</div>
 <div class="tablewrap">
 <table>
-<thead>
-<tr>
-<th>Company</th><th>Sector</th><th>P/E</th>
-<th>ROE %</th><th>ROCE %</th>
-<th>Debt/Equity</th><th>Market Cap (₹ Cr)</th>
-</tr>
-</thead>
-<tbody id="results"></tbody>
+<thead><tr><th>Company</th><th>Ticker</th><th>Exchange</th><th>Sector</th><th>P/E</th><th>ROE %</th><th>ROCE %</th><th>Market Cap (₹ Cr)</th></tr></thead>
+<tbody id="results"><tr><td colspan="8">Search for a company to view results.</td></tr></tbody>
 </table>
 </div>
-<p id="count"></p>
+<p id="count" class="subtle"></p>
 </section>
+
+<section id="details" class="panel detail-section hidden">
+<div class="detail-head">
+<div><h2 id="detailName">Company Details</h2><p id="detailMeta" class="subtle"></p></div>
+<button class="secondary" onclick="closeDetails()">Back to Screener</button>
+</div>
+<div id="ratioCards" class="detail-grid"></div>
+<div class="tabs">
+<button class="active" data-tab="overview" onclick="showTab('overview',this)">Overview</button>
+<button data-tab="annual" onclick="showTab('annual',this)">Annual Financials</button>
+<button data-tab="quarterly" onclick="showTab('quarterly',this)">Quarterly Financials</button>
+<button data-tab="shareholding" onclick="showTab('shareholding',this)">Shareholding</button>
+<button data-tab="prices" onclick="showTab('prices',this)">Historical Prices</button>
+<button data-tab="actions" onclick="showTab('actions',this)">Corporate Actions</button>
+</div>
+<div id="tab-overview" class="detail-section"></div>
+<div id="tab-annual" class="detail-section hidden"></div>
+<div id="tab-quarterly" class="detail-section hidden"></div>
+<div id="tab-shareholding" class="detail-section hidden"></div>
+<div id="tab-prices" class="detail-section hidden"></div>
+<div id="tab-actions" class="detail-section hidden"></div>
+</section>
+
 <section id="about">
 <h2>About E BLUE STOCK</h2>
 <p>We provide stock market research tools and financial education to help users understand company fundamentals.</p>
 </section>
 </main>
-<footer>
-<p>© 2027 E BLUE STOCK PRIVATE LTD</p>
-<p>For educational and research purposes only. Not investment advice.</p>
-</footer>
+<footer><p>© 2027 E BLUE STOCK PRIVATE LTD</p><p>For educational and research purposes only. Not investment advice.</p></footer>
+
 <script>
-const stocks=[
-{name:"Reliance Industries",sector:"Energy",pe:25,roe:9,roce:10,debt:0.4,cap:1700000},
-{name:"ICICI Bank",sector:"Banking",pe:18,roe:17,roce:8,debt:0.2,cap:900000},
-{name:"HDFC Bank",sector:"Banking",pe:19,roe:14,roce:7,debt:0.3,cap:1200000},
-{name:"Infosys",sector:"IT",pe:24,roe:32,roce:40,debt:0.1,cap:700000},
-{name:"TCS",sector:"IT",pe:28,roe:50,roce:65,debt:0.1,cap:1400000},
-{name:"Laurus Labs",sector:"Pharma",pe:35,roe:12,roce:15,debt:0.5,cap:30000},
-{name:"Sun Pharma",sector:"Pharma",pe:32,roe:18,roce:22,debt:0.2,cap:400000},
-{name:"Maruti Suzuki",sector:"Auto",pe:27,roe:16,roce:20,debt:0.1,cap:400000},
-{name:"ITC",sector:"FMCG",pe:26,roe:27,roce:35,debt:0.0,cap:500000},
-{name:"ONGC",sector:"Energy",pe:8,roe:14,roce:18,debt:0.4,cap:300000}
-];
-function render(data){
-const tbody=document.getElementById("results");
-tbody.innerHTML="";
-data.forEach(s=>{
-const tr=document.createElement("tr");
-[s.name,s.sector,s.pe,s.roe,s.roce,s.debt,s.cap.toLocaleString("en-IN")].forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v;
-tr.appendChild(td);
-});
-tbody.appendChild(tr);
-});
-document.getElementById("total").textContent=stocks.length;
-document.getElementById("matched").textContent=data.length;
-document.getElementById("count").textContent="Showing "+data.length+" companies";
-document.getElementById("sectorName").textContent=document.getElementById("sector").value||"All";
+const API_BASE = "https://divine-field-587b.pradum-eblue.workers.dev";
+let stocks = [];
+let selectedStock = null;
+let currentRatios = null;
+
+function setStatus(message, type="") {
+  const el=document.getElementById("status");
+  el.textContent=message;
+  el.className="status "+type;
 }
-function filterStocks(){
-const q=document.getElementById("search").value.toLowerCase();
-const sector=document.getElementById("sector").value;
-const pe=document.getElementById("pe").value;
-const roe=document.getElementById("roe").value;
-const roce=document.getElementById("roce").value;
-const debt=document.getElementById("debt").value;
-const cap=document.getElementById("marketcap").value;
-const filtered=stocks.filter(s=>
-s.name.toLowerCase().includes(q)&&
-(!sector||s.sector===sector)&&
-(!pe||s.pe<=Number(pe))&&
-(!roe||s.roe>=Number(roe))&&
-(!roce||s.roce>=Number(roce))&&
-(!debt||s.debt<=Number(debt))&&
-(!cap||s.cap>=Number(cap))
-);
-render(filtered);
+function pick(obj, keys) {
+  for (const k of keys) if (obj && obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return obj[k];
+  return null;
 }
+function rowsFrom(json) {
+  if (Array.isArray(json)) return json;
+  if (json && Array.isArray(json.data)) return json.data;
+  if (json && Array.isArray(json.results)) return json.results;
+  if (json && Array.isArray(json.items)) return json.items;
+  return [];
+}
+function numberOrNull(v) {
+  if (v===null || v===undefined || v==="") return null;
+  const n=Number(v);
+  return Number.isFinite(n)?n:null;
+}
+function fmt(v, digits=2) {
+  const n=numberOrNull(v);
+  return n===null ? "—" : n.toLocaleString("en-IN",{maximumFractionDigits:digits});
+}
+function marketCapCr(v) {
+  const n=numberOrNull(v);
+  return n===null ? null : n/10000000;
+}
+async function api(path) {
+  const response=await fetch(API_BASE+path,{method:"GET"});
+  const text=await response.text();
+  let data;
+  try { data=JSON.parse(text); } catch(e) { throw new Error("Provider returned an unreadable response."); }
+  if (!response.ok) throw new Error((data && (data.error || data.detail || data.message)) || ("Request failed: "+response.status));
+  if (data && data.error) throw new Error(data.error);
+  return data;
+}
+function normalizeStock(s) {
+  const ticker=pick(s,["ticker","symbol","stock_symbol","code","trading_symbol"]);
+  return {
+    raw:s,
+    ticker:ticker?String(ticker):"",
+    name:String(pick(s,["name","company_name","companyName","title","stock_name"]) || ticker || "Unknown company"),
+    exchange:String(pick(s,["exchange","exchange_name"]) || "—"),
+    sector:String(pick(s,["sector","industry"]) || "—"),
+    marketCap:numberOrNull(pick(s,["market_cap","marketCap","market_capitalization"])),
+    pe:null,roe:null,roce:null,pb:null,eps:null,price:null
+  };
+}
+async function searchStocks() {
+  const q=document.getElementById("search").value.trim();
+  if (!q) { setStatus("Please enter a company name or ticker first.","error"); return; }
+  const btn=document.getElementById("searchBtn");
+  btn.disabled=true; setStatus("Searching stock database…");
+  document.getElementById("results").innerHTML='<tr><td colspan="8">Loading…</td></tr>';
+  try {
+    const json=await api("/api/search?q="+encodeURIComponent(q)+"&limit=20");
+    const found=rowsFrom(json).map(normalizeStock).filter(s=>s.ticker || s.name!=="Unknown company");
+    stocks=found;
+    if (!stocks.length) {
+      renderStocks([]);
+      setStatus("No matching company found. Try another company name or ticker.","error");
+      return;
+    }
+    setStatus("Search complete. Loading available fundamental ratios…");
+    await Promise.all(stocks.slice(0,20).map(async s=>{
+      if (!s.ticker) return;
+      try {
+        const r=await api("/api/stocks/"+encodeURIComponent(s.ticker)+"/ratios");
+        const obj=(r && Array.isArray(r.data))?r.data[0]:(r && r.data && !Array.isArray(r.data)?r.data:r);
+        s.ratios=obj || r;
+        s.price=numberOrNull(pick(obj,["price","close"]));
+        s.pe=numberOrNull(pick(obj,["pe_ratio","pe","price_to_earnings"]));
+        s.pb=numberOrNull(pick(obj,["pb_ratio","pb"]));
+        s.roe=numberOrNull(pick(obj,["roe","roe_pct"]));
+        s.roce=numberOrNull(pick(obj,["roce","roce_pct"]));
+        s.eps=numberOrNull(pick(obj,["eps","earnings_per_share"]));
+        if (!s.marketCap) s.marketCap=numberOrNull(pick(obj,["market_cap"]));
+      } catch(e) { s.ratioError=true; }
+    }));
+    renderStocks(stocks);
+    setStatus("Data loaded. Click a company name to open its full research page.","success");
+  } catch(e) {
+    renderStocks([]);
+    setStatus("Could not load data: "+e.message,"error");
+  } finally { btn.disabled=false; }
+}
+function filteredStocks() {
+  const sector=document.getElementById("sector").value;
+  const pe=numberOrNull(document.getElementById("pe").value);
+  const roe=numberOrNull(document.getElementById("roe").value);
+  const roce=numberOrNull(document.getElementById("roce").value);
+  const cap=numberOrNull(document.getElementById("marketcap").value);
+  return stocks.filter(s=>
+    (!sector || s.sector===sector) &&
+    (pe===null || (s.pe!==null && s.pe<=pe)) &&
+    (roe===null || (s.roe!==null && s.roe>=roe)) &&
+    (roce===null || (s.roce!==null && s.roce>=roce)) &&
+    (cap===null || (s.marketCap!==null && s.marketCap/10000000>=cap))
+  );
+}
+function renderStocks(data) {
+  const tbody=document.getElementById("results"); tbody.innerHTML="";
+  const sectors=[...new Set(stocks.map(s=>s.sector).filter(s=>s && s!=="—"))].sort();
+  const sel=document.getElementById("sector"), old=sel.value;
+  sel.innerHTML='<option value="">All Sectors</option>'+sectors.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("");
+  if (sectors.includes(old)) sel.value=old;
+  const filtered=data===stocks?filteredStocks():data;
+  filtered.forEach(s=>{
+    const tr=document.createElement("tr");
+    const td=document.createElement("td");
+    const b=document.createElement("button"); b.className="company-link"; b.textContent=s.name;
+    b.onclick=()=>openCompany(s); td.appendChild(b); tr.appendChild(td);
+    [s.ticker||"—",s.exchange,s.sector,fmt(s.pe),fmt(s.roe),fmt(s.roce),s.marketCap===null?"—":fmt(marketCapCr(s.marketCap),0)].forEach(v=>{
+      const cell=document.createElement("td"); cell.textContent=v; tr.appendChild(cell);
+    });
+    tbody.appendChild(tr);
+  });
+  if (!filtered.length) tbody.innerHTML='<tr><td colspan="8">No companies match these filters. Try changing the filters.</td></tr>';
+  document.getElementById("total").textContent=stocks.length;
+  document.getElementById("matched").textContent=filtered.length;
+  document.getElementById("sectorName").textContent=document.getElementById("sector").value||"All";
+  document.getElementById("count").textContent="Showing "+filtered.length+" of "+stocks.length+" companies in this search.";
+}
+function applyFilters(){renderStocks(stocks);}
 function resetFilters(){
-["search","pe","roe","roce","debt","marketcap","sector"].forEach(id=>document.getElementById(id).value="");
-render(stocks);
+  ["pe","roe","roce","marketcap","sector"].forEach(id=>document.getElementById(id).value="");
+  if (stocks.length) renderStocks(stocks);
 }
-render(stocks);
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showTab(name,btn) {
+  document.querySelectorAll('[id^="tab-"]').forEach(el=>el.classList.add("hidden"));
+  document.getElementById("tab-"+name).classList.remove("hidden");
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+}
+function closeDetails(){document.getElementById("details").classList.add("hidden");}
+function metric(label,value) {
+  return '<div class="metric"><span>'+escapeHtml(label)+'</span><b>'+escapeHtml(value===null||value===undefined?"—":String(value))+'</b></div>';
+}
+function objectTable(obj) {
+  if (!obj || typeof obj!=="object") return '<p class="subtle">No data available.</p>';
+  const entries=Object.entries(obj).filter(([k,v])=>v!==null && typeof v!=="object");
+  if (!entries.length) return '<p class="subtle">No tabular fields available in this response.</p>';
+  return '<div class="tablewrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>'+
+    entries.map(([k,v])=>'<tr><td>'+escapeHtml(k.replace(/_/g," "))+'</td><td>'+escapeHtml(typeof v==="number"?fmt(v,4):String(v))+'</td></tr>').join("")+
+    '</tbody></table></div>';
+}
+function dataTable(data, preferred) {
+  const arr=rowsFrom(data);
+  if (!arr.length) return '<p class="subtle">No data returned for this section.</p>';
+  const keys=preferred && preferred.length?preferred:Object.keys(arr[0]);
+  const available=keys.filter(k=>arr.some(r=>r && r[k]!==undefined));
+  const cols=available.length?available:Object.keys(arr[0]).filter(k=>typeof arr[0][k]!=="object");
+  return '<div class="tablewrap"><table><thead><tr>'+cols.map(k=>'<th>'+escapeHtml(k.replace(/_/g," "))+'</th>').join("")+'</tr></thead><tbody>'+
+    arr.map(r=>'<tr>'+cols.map(k=>'<td>'+escapeHtml(r[k]===null||r[k]===undefined?"—":(typeof r[k]==="number"?fmt(r[k],4):String(r[k])))+'</td>').join("")+'</tr>').join("")+
+    '</tbody></table></div>';
+}
+async function loadTab(path, target, label, preferred) {
+  const el=document.getElementById(target); el.innerHTML='<p class="subtle">Loading '+label+'…</p>';
+  try {
+    const data=await api(path);
+    el.innerHTML=dataTable(data,preferred);
+  } catch(e) { el.innerHTML='<p class="error">Could not load '+label+': '+escapeHtml(e.message)+'</p>'; }
+}
+async function openCompany(stock) {
+  selectedStock=stock; currentRatios=stock.ratios||null;
+  document.getElementById("details").classList.remove("hidden");
+  document.getElementById("detailName").textContent=stock.name;
+  document.getElementById("detailMeta").textContent=[stock.ticker,stock.exchange,stock.sector].filter(Boolean).join(" • ");
+  document.getElementById("ratioCards").innerHTML='<p class="subtle">Loading company ratios…</p>';
+  ["overview","annual","quarterly","shareholding","prices","actions"].forEach(n=>document.getElementById("tab-"+n).innerHTML="");
+  showTab("overview",document.querySelector('[data-tab="overview"]'));
+  document.getElementById("details").scrollIntoView({behavior:"smooth"});
+  try {
+    const r=await api("/api/stocks/"+encodeURIComponent(stock.ticker)+"/ratios");
+    currentRatios=(r && Array.isArray(r.data))?r.data[0]:(r && r.data && !Array.isArray(r.data)?r.data:r);
+  } catch(e) {}
+  const r=currentRatios||{};
+  const values=[
+    ["Price (₹)",fmt(pick(r,["price","close"]))],
+    ["P/E",fmt(pick(r,["pe_ratio","pe"]))],
+    ["P/B",fmt(pick(r,["pb_ratio","pb"]))],
+    ["EPS (₹)",fmt(pick(r,["eps"]))],
+    ["ROE (%)",fmt(pick(r,["roe"]))],
+    ["ROCE (%)",fmt(pick(r,["roce"]))],
+    ["Market Cap (₹ Cr)",fmt(marketCapCr(pick(r,["market_cap"])),0)],
+    ["Dividend Yield (%)",fmt(pick(r,["dividend_yield"]))]
+  ];
+  document.getElementById("ratioCards").innerHTML=values.map(([a,b])=>metric(a,b)).join("");
+  document.getElementById("tab-overview").innerHTML='<h3>Key Company Ratios</h3>'+objectTable(r)+'<p class="subtle">As on date: '+escapeHtml(pick(r,["as_of_date","last_trade_date"])||"Not supplied")+'. Price data is end-of-day.</p>';
+  const base="/api/stocks/"+encodeURIComponent(stock.ticker);
+  loadTab(base+"/financials?period_type=annual&page=1&page_size=20","tab-annual","annual financials");
+  loadTab(base+"/financials?period_type=quarterly&page=1&page_size=20","tab-quarterly","quarterly financials");
+  loadTab(base+"/shareholding","tab-shareholding","shareholding",["as_on_date","filed_date","promoter_pct","public_pct","fii_pct","dii_pct","mutual_funds_pct","individuals_pct","promoter_pledged_pct"]);
+  loadTab(base+"/prices?page=1&page_size=100","tab-prices","historical prices",["trade_date","open","high","low","close","prev_close","volume","turnover_lakhs"]);
+  loadTab(base+"/corporate-actions?page=1&page_size=50","tab-actions","corporate actions",["action_type","subject","ex_date","record_date","dividend_per_share","ratio_from","ratio_to"]);
+}
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")searchStocks();});
+["sector","pe","roe","roce","marketcap"].forEach(id=>document.getElementById(id).addEventListener("change",applyFilters));
 </script>
 </body>
 </html>
